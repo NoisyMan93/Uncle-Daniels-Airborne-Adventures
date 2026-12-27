@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Flight Logbook Visualizer (2012–2026)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+  <style>
+    html, body {
+      height: 100dvh;
+      margin: 0;
+      padding: 0;
+      overflow: hidden;
+      background-color: #0b1120;
+      color: #f1f5f9;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    #map {
+      width: 100%;
+      height: 100%;
+      background-color: #0b1120;
+      z-index: 1;
+    }
+    /* Custom scrollbar for aircraft legend on mobile */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Crisp town/city labels */
+    .airport-label-tooltip {
+      background: rgba(15, 23, 42, 0.72) !important;
+      border: 1px solid rgba(148, 163, 184, 0.28) !important;
+      border-radius: 4px !important;
+      color: #e2e8f0 !important;
+      font-size: 10px !important;
+      font-weight: 500 !important;
+      padding: 1px 4px !important;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.4) !important;
+      white-space: nowrap !important;
+      pointer-events: none !important;
+    }
+    .airport-label-tooltip::before { display: none !important; }
+    .airport-label-tooltip.hovered {
+      background: rgba(15, 23, 42, 0.96) !important;
+      border-color: #38bdf8 !important;
+      color: #ffffff !important;
+      font-size: 11px !important;
+      font-weight: 600 !important;
+      padding: 2px 6px !important;
+      z-index: 1000 !important;
+    }
+    /* Range slider styling */
+    input[type=range] {
+      -webkit-appearance: none;
+      background: transparent;
+    }
+    input[type=range]::-webkit-slider-runnable-track {
+      height: 6px;
+      border-radius: 999px;
+      background: #334155;
+    }
+    input[type=range]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      height: 18px;
+      width: 18px;
+      border-radius: 50%;
+      background: #38bdf8;
+      margin-top: -6px;
+      border: 2px solid #0f172a;
+      cursor: pointer;
+    }
+    @media (max-width: 768px) {
+      input[type=range]::-webkit-slider-thumb {
+        height: 22px;
+        width: 22px;
+        margin-top: -8px;
+      }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-[100dvh] w-full overflow-hidden">
+
+  <!-- Header & Navigation -->
+  <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex flex-col gap-2 z-20 shrink-0">
+    <div class="flex items-center justify-between gap-2 flex-wrap">
+      <div class="flex items-center gap-2">
+        <span class="inline-flex h-7 w-7 items-center justify-center rounded-lg bg-sky-500/20 text-sky-400 font-bold text-sm">✈</span>
+        <span id="live-sync-status" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">Connecting…</span>
+      </div>
+
+      <!-- Tabs -->
+      <div class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg">
+        <button id="tab-live" class="px-3 py-1.5 text-xs font-medium rounded-md bg-sky-500 text-white transition">1. Live Tracker</button>
+        <button id="tab-map" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">2. Route Map</button>
+        <button id="tab-tl" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">3. Time-Lapse Player</button>
+      </div>
+
+      <!-- Mobile Filters Toggle -->
+      <button id="btn-mobile-filters" class="md:hidden px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
+        Filters
+      </button>
+    </div>
+
+    <!-- Legend + Controls Row -->
+    <div id="logbook-controls-row" class="flex flex-col md:flex-row md:items-center justify-between gap-2">
+      <!-- Aircraft Type Chips + Select All / Deselect All inline -->
+      <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
+        <div id="legend-chips" class="flex items-center gap-1.5 shrink-0"></div>
+        <div class="h-4 w-px bg-slate-700 mx-1 shrink-0"></div>
+        <button id="btn-all-on" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Select All</button>
+        <button id="btn-all-off" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Deselect All</button>
+      </div>
+
+      <!-- Port Search & Date Range Controls -->
+      <div id="filters-panel" class="hidden md:flex flex-wrap items-center gap-2 text-xs">
+        <div class="relative">
+          <input id="port-search" list="port-datalist" type="text" placeholder="Search port..." class="bg-slate-800 border border-slate-700 rounded-md px-2.5 py-1 text-xs text-slate-100 placeholder-slate-400 w-36 focus:outline-none focus:border-sky-500" />
+          <datalist id="port-datalist"></datalist>
+          <button id="btn-clear-port" class="hidden absolute right-1.5 top-1 text-slate-400 hover:text-white text-xs" title="Clear port filter">✕</button>
+        </div>
+
+        <div class="flex items-center gap-1">
+          <input id="route-from" list="port-datalist" type="text" placeholder="From..." class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 placeholder-slate-400 w-24 focus:outline-none focus:border-sky-500" />
+          <span class="text-slate-500">→</span>
+          <input id="route-to" list="port-datalist" type="text" placeholder="To..." class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 placeholder-slate-400 w-24 focus:outline-none focus:border-sky-500" />
+          <button id="btn-clear-route" class="hidden px-1.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700" title="Clear route filter">✕</button>
+        </div>
+
+        <label class="flex items-center gap-1 text-slate-300 cursor-pointer select-none">
+          <input id="auto-date-toggle" type="checkbox" checked class="accent-sky-500 rounded" />
+          <span>Auto-date</span>
+        </label>
+
+        <div class="flex items-center gap-1">
+          <input id="date-from" type="date" class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
+          <span class="text-slate-500">to</span>
+          <input id="date-to" type="date" class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
+          <button id="btn-clear-dates" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Map Area -->
+  <main class="relative flex-1 w-full overflow-hidden">
+    <div id="map"></div>
+
+    <!-- Mobile Stats Toggle -->
+    <button id="btn-mobile-stats" class="md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
+      Stats
+    </button>
+
+    <!-- Floating Info / Stats Card -->
+    <aside id="info-card" class="hidden md:flex flex-col gap-2 absolute top-3 right-3 z-[400] w-60 bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 shadow-xl backdrop-blur text-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-slate-100">Flight Summary</span>
+        <label class="flex items-center gap-1 text-[11px] text-slate-300 cursor-pointer">
+          <input id="toggle-borders" type="checkbox" checked class="accent-sky-500" />
+          <span>Borders</span>
+        </label>
+      </div>
+      <div id="info-desc" class="text-[11px] text-slate-400">Showing all filtered sectors</div>
+      <div class="grid grid-cols-3 gap-1.5">
+        <div class="bg-slate-800/70 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400 uppercase">Sectors</div>
+          <div id="visible-sector-count" class="text-sm font-bold text-sky-400">0</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400 uppercase">Routes</div>
+          <div id="visible-route-count" class="text-sm font-bold text-amber-400">0</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-lg p-2">
+          <div class="text-[10px] text-slate-400 uppercase">Est. NM</div>
+          <div id="visible-nm-count" class="text-sm font-bold text-emerald-400">0</div>
+        </div>
+      </div>
+      <div>
+        <div class="text-[10px] text-slate-400 uppercase mb-1">Top 5 Routes</div>
+        <ul id="top-routes-list" class="space-y-1 text-[11px] text-slate-200"></ul>
+      </div>
+      <div id="selected-port-banner" class="hidden items-center justify-between bg-sky-500/20 border border-sky-500/40 rounded-lg px-2 py-1 text-[11px] text-sky-200">
+        <span id="selected-port-text"></span>
+        <button id="btn-reset-port" class="ml-2 text-sky-300 hover:text-white font-bold">✕</button>
+      </div>
+    </aside>
+
+    <!-- Live Tracker Roster Panel (Day -1 / Today / Day +1) -->
+    <button id="btn-mobile-roster" class="hidden md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
+      Roster
+    </button>
+    <aside id="live-roster-panel" class="hidden flex-col gap-2 absolute top-12 md:top-3 right-3 z-[400] w-44 md:w-64 max-h-[34vh] md:max-h-[65vh] overflow-y-auto bg-slate-900/95 border border-slate-700/80 rounded-xl p-2 md:p-3 shadow-xl backdrop-blur text-xs">
+      <div class="flex items-center justify-between">
+        <span class="font-semibold text-slate-100">Rostered Flights</span>
+        <div class="flex items-center gap-1">
+          <button id="btn-refresh-roster" class="px-2 py-0.5 text-[10px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Refresh</button>
+          <button id="btn-close-roster" class="md:hidden px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 hover:text-white border border-slate-700">✕</button>
+        </div>
+      </div>
+      <div id="live-roster-days" class="space-y-2.5 text-[11px] text-slate-300">
+        <span class="text-slate-500">Loading roster…</span>
+      </div>
+    </aside>
+
+    <!-- Always-Visible Distance from You Widget (outside Roster box) -->
+    <div id="live-distance-widget" class="hidden flex-col gap-1 absolute top-3 left-3 z-[400] bg-slate-900/95 border border-slate-700/80 rounded-xl px-2.5 py-2 shadow-xl backdrop-blur text-xs">
+      <label class="flex items-center justify-between gap-2 text-[11px] text-slate-200 cursor-pointer select-none">
+        <span>Distance from you</span>
+        <input id="toggle-distance-from-you" type="checkbox" checked class="accent-sky-500 rounded" />
+      </label>
+      <div id="live-distance-from-you" class="text-[11px] font-mono text-emerald-300">
+        Locating device…
+      </div>
+    </div>
+
+    <!-- Bottom Time-Lapse Control Bar -->
+    <div id="timelapse-bar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-[400] w-[95%] max-w-3xl bg-slate-900/95 border border-slate-700/80 rounded-2xl p-3 shadow-2xl backdrop-blur">
+      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+        <div class="flex items-center gap-2">
+          <button id="tl-play" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition">Play</button>
+          <button id="tl-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700">Reset</button>
+          <select id="tl-speed" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-100">
+            <option value="250">1x</option>
+            <option value="120" selected>2x</option>
+            <option value="50">5x</option>
+            <option value="20">10x</option>
+          </select>
+        </div>
+
+        <div class="flex items-center gap-2 text-xs">
+          <label class="flex items-center gap-1 text-slate-300 cursor-pointer select-none">
+            <input id="tl-fade" type="checkbox" checked class="accent-sky-500" />
+            <span>Fade trails</span>
+          </label>
+          <button id="tl-autozoom" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-[11px] font-medium transition">
+            Auto-zoom: ON
+          </button>
+        </div>
+      </div>
+
+      <input id="tl-scrubber" type="range" min="0" max="0" value="0" class="w-full cursor-pointer mb-1.5" />
+
+      <div class="flex flex-wrap items-center justify-between text-[11px] text-slate-300 gap-2">
+        <div>
+          <span id="tl-date" class="font-mono font-semibold text-white">—</span>
+          <span class="mx-1 text-slate-500">•</span>
+          <span id="tl-type" class="font-semibold text-sky-400">—</span>
+        </div>
+        <div id="tl-route" class="truncate max-w-xs text-slate-400">—</div>
+        <div id="tl-progress" class="font-mono text-slate-400">0 / 0</div>
+      </div>
+    </div>
+
+    <!-- Live Tracker Control Panel -->
+    <div id="live-tracker-bar" class="hidden absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-[400] w-[96%] max-w-3xl bg-slate-900/95 border border-slate-700/80 rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-2xl backdrop-blur text-xs">
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="live-status-dot" class="h-2 w-2 sm:h-2.5 sm:w-2.5 rounded-full bg-slate-500 shrink-0"></span>
+            <span id="live-status-text" class="font-semibold text-slate-100 text-[11px] sm:text-xs truncate">Ready to track</span>
+          </div>
+          <label class="flex sm:hidden items-center gap-1 text-[11px] text-slate-300 cursor-pointer select-none shrink-0">
+            <input id="toggle-radar-mobile" type="checkbox" checked class="accent-sky-500" />
+            <span>Radar</span>
+          </label>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <label class="hidden sm:flex items-center gap-1 text-slate-300 cursor-pointer select-none mr-1">
+            <input id="toggle-radar" type="checkbox" checked class="accent-sky-500" />
+            <span>Radar</span>
+          </label>
+          <input id="live-flight-input" type="text" placeholder="e.g. QF 1549 SYD-LST" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 placeholder-slate-400 flex-1 sm:flex-none sm:w-44 min-w-0 focus:outline-none focus:border-sky-500" />
+          <button id="btn-live-track" class="px-2.5 sm:px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold transition shrink-0">Track</button>
+          <button id="btn-live-stop" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Stop</button>
+        </div>
+      </div>
+
+      <div id="live-telemetry" class="grid grid-cols-4 gap-1.5 sm:gap-2">
+        <div class="bg-slate-800/70 rounded-lg p-1.5 sm:p-2">
+          <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Callsign</div>
+          <div id="live-callsign" class="text-[11px] sm:text-sm font-bold text-sky-400 font-mono truncate">—</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-lg p-1.5 sm:p-2">
+          <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Alt</div>
+          <div id="live-alt" class="text-[11px] sm:text-sm font-bold text-emerald-400 font-mono truncate">—</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-lg p-1.5 sm:p-2">
+          <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Speed</div>
+          <div id="live-spd" class="text-[11px] sm:text-sm font-bold text-amber-400 font-mono truncate">—</div>
+        </div>
+        <div class="bg-slate-800/70 rounded-lg p-1.5 sm:p-2">
+          <div class="text-[9px] sm:text-[10px] text-slate-400 uppercase">Hdg</div>
+          <div id="live-hdg" class="text-[11px] sm:text-sm font-bold text-purple-400 font-mono truncate">—</div>
+        </div>
+      </div>
+
+      <div id="live-roster-list" class="hidden"></div>
+    </div>
+  </main>
+
+  <script>
+  // 1. AIRCRAFT COLORS
+  const AIRCRAFT_CONFIG = {
+    'PA28':  { color: '#f59e0b', label: 'PA28' },
+    'PA44':  { color: '#f97316', label: 'PA44' },
+    'SF34':  { color: '#38bdf8', label: 'SF34' },
+    'WW24':  { color: '#a855f7', label: 'WW24' },
+    'B350':  { color: '#10b981', label: 'B350' },
+    'PC-24': { color: '#ec4899', label: 'PC-24' },
+    'BCS3':  { color: '#ef4444', label: 'BCS3' },
+  };
+
+  // 2. CANONICAL IATA / ICAO MAPPING (combines duplicates)
+  const CANONICAL_PORT = {
+    'YSWG': 'WGA', 'WG': 'WGA', 'WGA': 'WGA',
+    'YSSY': 'SYD', 'SYS': 'SYD', 'SYD': 'SYD',
+    'YMEL': 'MEL', 'MEL': 'MEL', 'MEB': 'MEL',
+    'YBBN': 'BNE', 'BNE': 'BNE',
+    'YPAD': 'ADL', 'ADL': 'ADL',
+    'YPPH': 'PER', 'PER': 'PER',
+    'YSCB': 'CBR', 'CBR': 'CBR',
+    'YMAY': 'ABX', 'ABX': 'ABX',
+    'YCOR': 'COR', 'COR': 'COR',
+    'YTMU': 'TMU', 'TMU': 'TMU',
+    'YTBM': 'TBM', 'TBM': 'TBM',
+    'YHAE': 'HAE', 'HAE': 'HAE',
+    'YWWL': 'WWL', 'WWL': 'WWL',
+    'YGTH': 'GTH', 'GTH': 'GTH',
+    'YNAR': 'NRA', 'NAR': 'NRA', 'NRA': 'NRA',
+    'YCRG': 'CRG', 'CRG': 'CRG',
+    'YCTM': 'CTM', 'CTM': 'CTM',
+    'YJER': 'JER', 'JER': 'JER',
+    'YADY': 'ADY', 'ADY': 'ADY',
+    'YGIB': 'GIB', 'GIB': 'GIB',
+    'YWOI': 'WOI', 'WOI': 'WOI',
+    'YTEM': 'TEM', 'TEM': 'TEM',
+    'YLEE': 'LEE', 'LEE': 'LEE',
+    'YORG': 'OAG', 'ORG': 'OAG', 'OAG': 'OAG',
+    'YSDU': 'DBO', 'DBO': 'DBO',
+    'YYNG': 'YNG', 'YNG': 'YNG',
+    'YCWR': 'CWR', 'CWR': 'CWR',
+    'YPKS': 'PKS', 'PKE': 'PKS', 'PKS': 'PKS',
+    'YFBS': 'FBS', 'FBS': 'FBS',
+    'YSBK': 'BWU', 'BWU': 'BWU',
+    'YMOR': 'MRZ', 'MOR': 'MRZ', 'MRZ': 'MRZ',
+    'YCED': 'CED', 'CED': 'CED',
+    'YJAC': 'JAC', 'JAC': 'JAC',
+    'YBRM': 'BRM', 'BRM': 'BRM',
+    'YPDN': 'DRW', 'DRW': 'DRW',
+    'YPAG': 'PAG', 'PAG': 'PAG',
+    'YPMH': 'PMH', 'PMH': 'PMH',
+    'YBSU': 'MCY', 'MCY': 'MCY',
+    'YMEN': 'MEN', 'MEN': 'MEN',
+    'WMJK': 'WMKJ', 'WNKJ': 'WMKJ', 'WHKJ': 'WMKJ', 'WMKJ': 'WMKJ',
+    'BHS': 'BTH', 'BTH': 'BTH',
+    'LIS': 'LSY', 'LSY': 'LSY',
+    'MIA': 'GTH', 'GFF': 'GTH',
+    'MQL': 'MQL',
+    'BHQ': 'BHI', 'BHI': 'BHI',
+    'RMA': 'ROM', 'ROM': 'ROM',
+    'EMD': 'EML', 'EML': 'EML',
+    'RMD': 'RMD',
+    'BVI': 'BDV', 'BDV': 'BDV',
+    'TWM': 'TMW', 'TMW': 'TMW',
+    'DNQ': 'DLQ', 'DLQ': 'DLQ',
+    'GFN': 'GFN',
+    'HXX': 'HAY', 'HAY': 'HAY',
+    'LRE': 'LRE',
+    'JCK': 'JCK',
+    'CBB': 'CBB',
+  };
+
+  function normPort(code) {
+    const c = (code || '').trim().toUpperCase();
+    return CANONICAL_PORT[c] || c;
+  }
+
+  // 3. AIRPORT COORDINATES (YMEN/MEN corrected to Essendon Fields next to Melbourne)
+  const AIRPORTS = {
+    'WGA': [-35.1653, 147.4664],
+    'SYD': [-33.9461, 151.1772],
+    'MEL': [-37.6733, 144.8433],
+    'MEN': [-37.7281, 144.9019],
+    'BNE': [-27.3842, 153.1175],
+    'ADL': [-34.9450, 138.5306],
+    'PER': [-31.9403, 115.9669],
+    'CBR': [-35.3069, 149.1950],
+    'HBA': [-42.8361, 147.5103],
+    'LST': [-41.5453, 147
