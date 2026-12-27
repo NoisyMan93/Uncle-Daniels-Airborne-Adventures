@@ -24,11 +24,9 @@
       background-color: #0b1120;
       z-index: 1;
     }
-    /* Custom scrollbar for aircraft legend on mobile */
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Crisp town/city labels */
     .airport-label-tooltip {
       background: rgba(15, 23, 42, 0.72) !important;
       border: 1px solid rgba(148, 163, 184, 0.28) !important;
@@ -51,7 +49,6 @@
       padding: 2px 6px !important;
       z-index: 1000 !important;
     }
-    /* Range slider styling */
     input[type=range] {
       -webkit-appearance: none;
       background: transparent;
@@ -82,7 +79,6 @@
 </head>
 <body class="flex flex-col h-[100dvh] w-full overflow-hidden">
 
-  <!-- Header & Navigation -->
   <header class="bg-slate-900/95 border-b border-slate-800 px-3 py-2 flex flex-col gap-2 z-20 shrink-0">
     <div class="flex items-center justify-between gap-2 flex-wrap">
       <div class="flex items-center gap-2">
@@ -90,42 +86,37 @@
         <span id="live-sync-status" class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-slate-800 text-slate-300 border border-slate-700">Connecting…</span>
       </div>
 
-      <!-- Tabs -->
       <div class="flex items-center gap-1 bg-slate-800/80 p-1 rounded-lg">
-        <button id="tab-live" class="px-3 py-1.5 text-xs font-medium rounded-md bg-sky-500 text-white transition">1. Live Tracker</button>
-        <button id="tab-map" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">2. Route Map</button>
-        <button id="tab-tl" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">3. Time-Lapse Player</button>
+        <button id="tab-live" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md bg-sky-500 text-white transition">1. Live Tracker</button>
+        <button id="tab-map" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">2. Route Map</button>
+        <button id="tab-tl" type="button" class="px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition">3. Time-Lapse Player</button>
       </div>
 
-      <!-- Mobile Filters Toggle -->
-      <button id="btn-mobile-filters" class="md:hidden px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
+      <button id="btn-mobile-filters" type="button" class="md:hidden px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-800 text-slate-200 border border-slate-700">
         Filters
       </button>
     </div>
 
-    <!-- Legend + Controls Row -->
     <div id="logbook-controls-row" class="flex flex-col md:flex-row md:items-center justify-between gap-2">
-      <!-- Aircraft Type Chips + Select All / Deselect All inline -->
       <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5 md:pb-0">
         <div id="legend-chips" class="flex items-center gap-1.5 shrink-0"></div>
         <div class="h-4 w-px bg-slate-700 mx-1 shrink-0"></div>
-        <button id="btn-all-on" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Select All</button>
-        <button id="btn-all-off" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Deselect All</button>
+        <button id="btn-all-on" type="button" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Select All</button>
+        <button id="btn-all-off" type="button" class="px-2 py-1 text-[11px] font-medium rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Deselect All</button>
       </div>
 
-      <!-- Port Search & Date Range Controls -->
       <div id="filters-panel" class="hidden md:flex flex-wrap items-center gap-2 text-xs">
         <div class="relative">
           <input id="port-search" list="port-datalist" type="text" placeholder="Search port..." class="bg-slate-800 border border-slate-700 rounded-md px-2.5 py-1 text-xs text-slate-100 placeholder-slate-400 w-36 focus:outline-none focus:border-sky-500" />
           <datalist id="port-datalist"></datalist>
-          <button id="btn-clear-port" class="hidden absolute right-1.5 top-1 text-slate-400 hover:text-white text-xs" title="Clear port filter">✕</button>
+          <button id="btn-clear-port" type="button" class="hidden absolute right-1.5 top-1 text-slate-400 hover:text-white text-xs" title="Clear port filter">✕</button>
         </div>
 
         <div class="flex items-center gap-1">
           <input id="route-from" list="port-datalist" type="text" placeholder="From..." class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 placeholder-slate-400 w-24 focus:outline-none focus:border-sky-500" />
           <span class="text-slate-500">→</span>
           <input id="route-to" list="port-datalist" type="text" placeholder="To..." class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 placeholder-slate-400 w-24 focus:outline-none focus:border-sky-500" />
-          <button id="btn-clear-route" class="hidden px-1.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700" title="Clear route filter">✕</button>
+          <button id="btn-clear-route" type="button" class="hidden px-1.5 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700" title="Clear route filter">✕</button>
         </div>
 
         <label class="flex items-center gap-1 text-slate-300 cursor-pointer select-none">
@@ -137,22 +128,19 @@
           <input id="date-from" type="date" class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
           <span class="text-slate-500">to</span>
           <input id="date-to" type="date" class="bg-slate-800 border border-slate-700 rounded-md px-2 py-1 text-xs text-slate-100 focus:outline-none focus:border-sky-500" />
-          <button id="btn-clear-dates" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear</button>
+          <button id="btn-clear-dates" type="button" class="px-2 py-1 text-[11px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Clear</button>
         </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Map Area -->
   <main class="relative flex-1 w-full overflow-hidden">
     <div id="map"></div>
 
-    <!-- Mobile Stats Toggle -->
-    <button id="btn-mobile-stats" class="md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
+    <button id="btn-mobile-stats" type="button" class="md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
       Stats
     </button>
 
-    <!-- Floating Info / Stats Card -->
     <aside id="info-card" class="hidden md:flex flex-col gap-2 absolute top-3 right-3 z-[400] w-60 bg-slate-900/90 border border-slate-700/80 rounded-xl p-3 shadow-xl backdrop-blur text-xs">
       <div class="flex items-center justify-between">
         <span class="font-semibold text-slate-100">Flight Summary</span>
@@ -182,44 +170,40 @@
       </div>
       <div id="selected-port-banner" class="hidden items-center justify-between bg-sky-500/20 border border-sky-500/40 rounded-lg px-2 py-1 text-[11px] text-sky-200">
         <span id="selected-port-text"></span>
-        <button id="btn-reset-port" class="ml-2 text-sky-300 hover:text-white font-bold">✕</button>
+        <button id="btn-reset-port" type="button" class="ml-2 text-sky-300 hover:text-white font-bold">✕</button>
       </div>
     </aside>
 
-    <!-- Live Tracker Roster Panel (Day -1 / Today / Day +1) -->
-    <button id="btn-mobile-roster" class="hidden md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
+    <button id="btn-mobile-roster" type="button" class="hidden md:hidden absolute top-3 right-3 z-[400] px-2.5 py-1.5 text-xs font-medium rounded-lg bg-slate-900/90 text-slate-100 border border-slate-700 shadow-lg backdrop-blur">
       Roster
     </button>
-    <aside id="live-roster-panel" class="hidden flex-col gap-2 absolute top-12 md:top-3 right-3 z-[400] w-44 md:w-64 max-h-[34vh] md:max-h-[65vh] overflow-y-auto bg-slate-900/95 border border-slate-700/80 rounded-xl p-2 md:p-3 shadow-xl backdrop-blur text-xs">
+    <aside id="live-roster-panel" class="hidden flex-col gap-2 absolute top-12 md:top-3 right-3 z-[400] w-60 md:w-64 max-h-[50vh] md:max-h-[65vh] overflow-y-auto bg-slate-900/95 border border-slate-700/80 rounded-xl p-3 shadow-xl backdrop-blur text-xs">
       <div class="flex items-center justify-between">
         <span class="font-semibold text-slate-100">Rostered Flights</span>
         <div class="flex items-center gap-1">
-          <button id="btn-refresh-roster" class="px-2 py-0.5 text-[10px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Refresh</button>
-          <button id="btn-close-roster" class="md:hidden px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 hover:text-white border border-slate-700">✕</button>
+          <button id="btn-refresh-roster" type="button" class="px-2 py-0.5 text-[10px] rounded bg-slate-800 hover:bg-slate-700 text-slate-300 border border-slate-700">Refresh</button>
+          <button id="btn-close-roster" type="button" class="md:hidden px-1.5 py-0.5 text-[10px] rounded bg-slate-800 text-slate-400 hover:text-white border border-slate-700">✕</button>
         </div>
       </div>
       <div id="live-roster-days" class="space-y-2.5 text-[11px] text-slate-300">
         <span class="text-slate-500">Loading roster…</span>
       </div>
+      <div class="pt-2 border-t border-slate-800 flex flex-col gap-1.5">
+        <label class="flex items-center justify-between gap-2 text-[11px] text-slate-200 cursor-pointer select-none">
+          <span>Distance from you</span>
+          <input id="toggle-distance-from-you" type="checkbox" class="accent-sky-500 rounded" />
+        </label>
+        <div id="live-distance-from-you" class="hidden text-[11px] font-mono text-emerald-300 bg-slate-800/80 border border-slate-700/80 rounded-lg px-2 py-1.5">
+          —
+        </div>
+      </div>
     </aside>
 
-    <!-- Always-Visible Distance from You Widget (outside Roster box) -->
-    <div id="live-distance-widget" class="hidden flex-col gap-1 absolute top-3 left-3 z-[400] bg-slate-900/95 border border-slate-700/80 rounded-xl px-2.5 py-2 shadow-xl backdrop-blur text-xs">
-      <label class="flex items-center justify-between gap-2 text-[11px] text-slate-200 cursor-pointer select-none">
-        <span>Distance from you</span>
-        <input id="toggle-distance-from-you" type="checkbox" checked class="accent-sky-500 rounded" />
-      </label>
-      <div id="live-distance-from-you" class="text-[11px] font-mono text-emerald-300">
-        Locating device…
-      </div>
-    </div>
-
-    <!-- Bottom Time-Lapse Control Bar -->
     <div id="timelapse-bar" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 z-[400] w-[95%] max-w-3xl bg-slate-900/95 border border-slate-700/80 rounded-2xl p-3 shadow-2xl backdrop-blur">
       <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
         <div class="flex items-center gap-2">
-          <button id="tl-play" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition">Play</button>
-          <button id="tl-reset" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700">Reset</button>
+          <button id="tl-play" type="button" class="px-3 py-1.5 rounded-lg bg-sky-500 hover:bg-sky-400 text-white text-xs font-semibold transition">Play</button>
+          <button id="tl-reset" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-medium border border-slate-700">Reset</button>
           <select id="tl-speed" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1.5 text-xs text-slate-100">
             <option value="250">1x</option>
             <option value="120" selected>2x</option>
@@ -233,7 +217,7 @@
             <input id="tl-fade" type="checkbox" checked class="accent-sky-500" />
             <span>Fade trails</span>
           </label>
-          <button id="tl-autozoom" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-[11px] font-medium transition">
+          <button id="tl-autozoom" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600/80 hover:bg-emerald-500 text-white text-[11px] font-medium transition">
             Auto-zoom: ON
           </button>
         </div>
@@ -252,7 +236,6 @@
       </div>
     </div>
 
-    <!-- Live Tracker Control Panel -->
     <div id="live-tracker-bar" class="hidden absolute bottom-2 sm:bottom-3 left-1/2 -translate-x-1/2 z-[400] w-[96%] max-w-3xl bg-slate-900/95 border border-slate-700/80 rounded-xl sm:rounded-2xl p-2 sm:p-3 shadow-2xl backdrop-blur text-xs">
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 mb-1.5 sm:mb-2">
         <div class="flex items-center justify-between gap-2">
@@ -271,8 +254,8 @@
             <span>Radar</span>
           </label>
           <input id="live-flight-input" type="text" placeholder="e.g. QF 1549 SYD-LST" class="bg-slate-800 border border-slate-700 rounded-lg px-2 py-1 text-xs text-slate-100 placeholder-slate-400 flex-1 sm:flex-none sm:w-44 min-w-0 focus:outline-none focus:border-sky-500" />
-          <button id="btn-live-track" class="px-2.5 sm:px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold transition shrink-0">Track</button>
-          <button id="btn-live-stop" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Stop</button>
+          <button id="btn-live-track" type="button" class="px-2.5 sm:px-3 py-1 rounded-lg bg-sky-500 hover:bg-sky-400 text-white font-semibold transition shrink-0">Track</button>
+          <button id="btn-live-stop" type="button" class="hidden px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 shrink-0">Stop</button>
         </div>
       </div>
 
@@ -300,7 +283,6 @@
   </main>
 
   <script>
-  // 1. AIRCRAFT COLORS
   const AIRCRAFT_CONFIG = {
     'PA28':  { color: '#f59e0b', label: 'PA28' },
     'PA44':  { color: '#f97316', label: 'PA44' },
@@ -311,7 +293,6 @@
     'BCS3':  { color: '#ef4444', label: 'BCS3' },
   };
 
-  // 2. CANONICAL IATA / ICAO MAPPING (combines duplicates)
   const CANONICAL_PORT = {
     'YSWG': 'WGA', 'WG': 'WGA', 'WGA': 'WGA',
     'YSSY': 'SYD', 'SYS': 'SYD', 'SYD': 'SYD',
@@ -352,7 +333,7 @@
     'YPMH': 'PMH', 'PMH': 'PMH',
     'YBSU': 'MCY', 'MCY': 'MCY',
     'YMEN': 'MEN', 'MEN': 'MEN',
-    'WMJK': 'WMKJ', 'WNKJ': 'WMKJ', 'WHKJ': 'WMKJ', 'WMKJ': 'WMKJ',
+    'WMKJ': 'WMKJ', 'WNKJ': 'WMKJ', 'WHKJ': 'WMKJ',
     'BHS': 'BTH', 'BTH': 'BTH',
     'LIS': 'LSY', 'LSY': 'LSY',
     'MIA': 'GTH', 'GFF': 'GTH',
@@ -376,15 +357,840 @@
     return CANONICAL_PORT[c] || c;
   }
 
-  // 3. AIRPORT COORDINATES (YMEN/MEN corrected to Essendon Fields next to Melbourne)
   const AIRPORTS = {
-    'WGA': [-35.1653, 147.4664],
-    'SYD': [-33.9461, 151.1772],
-    'MEL': [-37.6733, 144.8433],
-    'MEN': [-37.7281, 144.9019],
-    'BNE': [-27.3842, 153.1175],
-    'ADL': [-34.9450, 138.5306],
-    'PER': [-31.9403, 115.9669],
-    'CBR': [-35.3069, 149.1950],
-    'HBA': [-42.8361, 147.5103],
-    'LST': [-41.5453, 147
+    'WGA': [-35.1653, 147.4664], 'SYD': [-33.9461, 151.1772], 'MEL': [-37.6733, 144.8433],
+    'MEN': [-37.7281, 144.9019], 'BNE': [-27.3842, 153.1175], 'ADL': [-34.9450, 138.5306],
+    'PER': [-31.9403, 115.9669], 'CBR': [-35.3069, 149.1950], 'HBA': [-42.8361, 147.5103],
+    'LST': [-41.5453, 147.2142], 'ASP': [-23.8067, 133.9022], 'CNS': [-16.8858, 145.7553],
+    'TSV': [-19.2525, 146.7653], 'ROK': [-23.3819, 150.4753], 'MKY': [-21.1717, 149.1797],
+    'GLA': [-23.8697, 151.2228], 'HTI': [-20.3581, 148.9517], 'MCY': [-26.6033, 153.0911],
+    'OOL': [-28.1644, 153.5047], 'BWU': [-33.9244, 150.9883], 'LHI': [-31.5383, 159.0772],
+    'ABX': [-36.0678, 146.9581], 'COR': [-35.9947, 146.3567], 'TMU': [-35.2628, 148.2408],
+    'TBM': [-35.7928, 148.0086], 'HAE': [-35.7200, 148.7700], 'WWL': [-33.9372, 147.1908],
+    'GTH': [-34.2508, 146.0672], 'NRA': [-34.7022, 146.5122], 'CRG': [-36.1944, 147.8886],
+    'CTM': [-34.6239, 148.0342], 'JER': [-35.3717, 145.7783], 'ADY': [-36.0500, 148.7800],
+    'GIB': [-34.5000, 150.4200], 'WOI': [-34.5700, 150.4500], 'TEM': [-34.4211, 147.5117],
+    'LEE': [-34.5583, 146.4167], 'OAG': [-33.3817, 149.1331], 'DBO': [-32.2167, 148.5747],
+    'YNG': [-34.2556, 148.2481], 'CWR': [-33.8447, 148.6486], 'PKS': [-33.1314, 148.2392],
+    'FBS': [-33.3642, 147.9347], 'ARM': [-30.5281, 151.6172], 'BTH': [-33.4094, 149.6519],
+    'LSY': [-28.8303, 153.2600], 'BNA': [-28.8339, 153.5625], 'NTL': [-32.7947, 151.8344],
+    'WLM': [-32.7947, 151.8344], 'MIM': [-36.9086, 149.8986], 'MER': [-36.9086, 149.8986],
+    'MRY': [-35.8978, 150.1444], 'BHI': [-32.0014, 141.4717], 'MQL': [-34.2292, 142.0858],
+    'WHA': [-33.0589, 137.5144], 'KSC': [-35.7139, 137.5206], 'PLC': [-34.6053, 135.8803],
+    'CED': [-32.1306, 133.7097], 'JAC': [-31.9261, 132.1981], 'PAG': [-32.5069, 137.7167],
+    'PMH': [-32.0200, 135.5800], 'PUG': [-32.5069, 137.7167], 'PXH': [-30.6900, 134.5000],
+    'ROM': [-26.5450, 148.7747], 'MOV': [-22.0044, 148.0372], 'BUD': [-24.9039, 152.3186],
+    'WLE': [-26.8147, 150.1650], 'WTB': [-27.5583, 151.7950], 'TMW': [-31.0839, 150.8467],
+    'IRG': [-12.7808, 143.3056], 'MRZ': [-29.4989, 149.8444], 'TNL': [-22.0000, 148.0000],
+    'MDG': [-32.5625, 149.6111], 'JCK': [-20.6561, 141.7219], 'LRE': [-23.4342, 144.2803],
+    'WWY': [-33.9372, 147.1908], 'PHE': [-20.3778, 118.6264], 'GBW': [-23.0300, 118.9000],
+    'ZNE': [-23.4178, 119.8028], 'BYP': [-22.0000, 119.0000], 'EML': [-23.5675, 148.1792],
+    'RMD': [-20.7019, 143.1150], 'MTI': [-20.6639, 139.4886], 'HID': [-10.5864, 142.2900],
+    'NTN': [-17.6836, 141.0703], 'DMD': [-18.9697, 139.4864], 'GTE': [-13.9750, 136.4600],
+    'CTV': [-26.4133, 146.2625], 'BDV': [-25.8975, 139.3478], 'CKN': [-15.4447, 145.1844],
+    'NBR': [-30.3192, 149.8272], 'PMQ': [-31.4358, 152.8633], 'IVL': [-29.8883, 151.1442],
+    'CFS': [-30.3206, 153.1164], 'MND': [-32.4200, 142.4200], 'DLQ': [-35.5594, 144.9458],
+    'LRD': [-29.4567, 147.9842], 'WLG': [-32.5419, 148.9522], 'HAY': [-34.5314, 144.8297],
+    'CBA': [-31.5383, 145.7939], 'TRE': [-31.8886, 152.5139], 'GFN': [-29.7594, 153.0300],
+    'GLI': [-29.6753, 151.6892], 'KMP': [-31.0744, 152.7703], 'COM': [-36.2306, 148.9739],
+    'BKE': [-30.0392, 145.9519], 'TOC': [-35.8114, 145.6083], 'GDH': [-30.9611, 150.2506],
+    'BWQ': [-29.9742, 146.8750], 'MLT': [-37.6800, 144.5800], 'CBB': [-31.3325, 149.2686],
+    'BRM': [-17.9447, 122.2317], 'DRW': [-12.4147, 130.8767],
+    'WMKJ': [1.6413, 103.6696], 'WSSL': [1.4169, 103.8679], 'WIOO': [-0.1507, 109.4039],
+    'WARR': [-7.3798, 112.7868], 'RPLL': [14.5086, 121.0198], 'WICC': [-6.9006, 107.5763],
+    'WAHS': [-6.9714, 110.3741], 'WADD': [-8.7482, 115.1672], 'VHHH': [22.3089, 113.9146],
+    'WBKK': [5.9372, 116.0512], 'WAHH': [-7.7882, 110.4318], 'WMSA': [3.1306, 101.5493],
+    'VTSP': [8.1132, 98.3169], 'WADL': [-8.7573, 116.2767], 'VDPP': [11.5466, 104.8441],
+    'WIHH': [-6.2666, 106.8913], 'WIPP': [-2.8983, 104.6999], 'WALL': [-1.2683, 116.8944],
+    'WIBB': [0.4608, 101.4445], 'VVNB': [21.2212, 105.8072], 'ZSPD': [31.1434, 121.8052],
+    'PTRO': [7.3673, 134.5442],
+  };
+
+  const AIRPORT_NAMES = {
+    'WGA': 'Wagga Wagga', 'SYD': 'Sydney', 'MEL': 'Melbourne', 'MEN': 'Essendon',
+    'BNE': 'Brisbane', 'ADL': 'Adelaide', 'PER': 'Perth', 'CBR': 'Canberra',
+    'HBA': 'Hobart', 'LST': 'Launceston', 'ASP': 'Alice Springs', 'CNS': 'Cairns',
+    'TSV': 'Townsville', 'ROK': 'Rockhampton', 'MKY': 'Mackay', 'GLA': 'Gladstone',
+    'HTI': 'Hamilton Island', 'MCY': 'Sunshine Coast', 'OOL': 'Gold Coast', 'BWU': 'Bankstown',
+    'LHI': 'Lord Howe Is.', 'ABX': 'Albury', 'COR': 'Corowa', 'TMU': 'Tumut',
+    'TBM': 'Tumbarumba', 'HAE': 'Adaminaby', 'WWL': 'West Wyalong', 'GTH': 'Griffith',
+    'NRA': 'Narrandera', 'CRG': 'Corryong', 'CTM': 'Cootamundra', 'JER': 'Jerilderie',
+    'ADY': 'Adelong', 'GIB': 'Mittagong', 'WOI': 'Wollongong', 'TEM': 'Temora',
+    'LEE': 'Leeton', 'OAG': 'Orange', 'DBO': 'Dubbo', 'YNG': 'Young',
+    'CWR': 'Cowra', 'PKS': 'Parkes', 'FBS': 'Forbes', 'ARM': 'Armidale',
+    'BTH': 'Bathurst', 'LSY': 'Lismore', 'BNA': 'Ballina', 'NTL': 'Newcastle',
+    'WLM': 'Williamtown', 'MIM': 'Merimbula', 'MER': 'Merimbula', 'MRY': 'Moruya',
+    'BHI': 'Broken Hill', 'MQL': 'Mildura', 'WHA': 'Whyalla', 'KSC': 'Kingscote',
+    'PLC': 'Port Lincoln', 'CED': 'Ceduna', 'JAC': 'Jacinth Ambrosia', 'PAG': 'Port Augusta',
+    'PMH': 'Prominent Hill', 'PUG': 'Port Augusta', 'PXH': 'Coober Pedy', 'ROM': 'Roma',
+    'MOV': 'Moranbah', 'BUD': 'Bundaberg', 'WLE': 'Miles', 'WTB': 'Toowoomba',
+    'TMW': 'Tamworth', 'IRG': 'Lockhart River', 'MRZ': 'Moree', 'TNL': 'Moranbah',
+    'MDG': 'Mudgee', 'JCK': 'Julia Creek', 'LRE': 'Longreach', 'WWY': 'West Wyalong',
+    'PHE': 'Port Hedland', 'GBW': 'Cloudbreak', 'ZNE': 'Newman', 'BYP': 'Barimunya',
+    'EML': 'Emerald', 'RMD': 'Richmond', 'MTI': 'Mount Isa', 'HID': 'Horn Island',
+    'NTN': 'Normanton', 'DMD': 'Doomadgee', 'GTE': 'Groote Eylandt', 'CTV': 'Charleville',
+    'BDV': 'Birdsville', 'CKN': 'Cooktown', 'NBR': 'Narrabri', 'PMQ': 'Port Macquarie',
+    'IVL': 'Inverell', 'CFS': 'Coffs Harbour', 'MND': 'Menindee', 'DLQ': 'Deniliquin',
+    'LRD': 'Lightning Ridge', 'WLG': 'Wellington', 'HAY': 'Hay', 'CBA': 'Cobar',
+    'TRE': 'Taree', 'GFN': 'Grafton', 'GLI': 'Glen Innes', 'KMP': 'Kempsey',
+    'COM': 'Cooma', 'BKE': 'Bourke', 'TOC': 'Tocumwal', 'GDH': 'Gunnedah',
+    'BWQ': 'Brewarrina', 'MLT': 'Melton', 'CBB': 'Coonabarabran', 'BRM': 'Broome',
+    'DRW': 'Darwin',
+    'WMKJ': 'Johor Bahru', 'WSSL': 'Singapore', 'WIOO': 'Pontianak', 'WARR': 'Surabaya',
+    'RPLL': 'Manila', 'WICC': 'Bandung', 'WAHS': 'Semarang', 'WADD': 'Bali',
+    'VHHH': 'Hong Kong', 'WBKK': 'Kota Kinabalu', 'WAHH': 'Yogyakarta', 'WMSA': 'Kuala Lumpur',
+    'VTSP': 'Phuket', 'WADL': 'Lombok', 'VDPP': 'Phnom Penh', 'WIHH': 'Jakarta',
+    'WIPP': 'Palembang', 'WALL': 'Balikpapan', 'WIBB': 'Pekanbaru', 'VVNB': 'Hanoi',
+    'ZSPD': 'Shanghai', 'PTRO': 'Palau',
+  };
+
+  const PORT_PRIORITY = {
+    'SYD': 100, 'MEL': 100, 'BNE': 100, 'PER': 100, 'ADL': 100, 'DRW': 95, 'CBR': 95, 'HBA': 95,
+    'ASP': 90, 'CNS': 90, 'TSV': 85, 'OOL': 85, 'WGA': 85, 'ROK': 82, 'MKY': 82, 'BRM': 80,
+    'DBO': 78, 'OAG': 78, 'ABX': 78, 'GTH': 76, 'TMW': 76, 'ARM': 75, 'CFS': 75, 'PMQ': 75,
+    'NTL': 75, 'WLM': 74, 'BHI': 74, 'MQL': 74, 'LRE': 72, 'MTI': 72, 'MCY': 72, 'LST': 72,
+    'WMKJ': 90, 'WSSL': 95, 'VHHH': 95, 'ZSPD': 95, 'RPLL': 92, 'WADD': 90, 'WIHH': 90, 'VTSP': 88,
+    'VVNB': 88, 'WMSA': 88, 'PTRO': 85, 'WARR': 82, 'WBKK': 82,
+  };
+
+  function getShortPortName(code) { return AIRPORT_NAMES[code] || code; }
+  function getPortLabel(code) {
+    const name = AIRPORT_NAMES[code];
+    return name ? `${name} (${code})` : code;
+  }
+  function getPortPriority(code, selectedCode) {
+    if (selectedCode && code === selectedCode) return 999;
+    return PORT_PRIORITY[code] || 50;
+  }
+
+  const AUS_BORDERS_GEOJSON = {
+    type: 'FeatureCollection',
+    features: [
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[129, -14.8], [129, -31.7]] } },
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[138, -16.8], [138, -26.0]] } },
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[129, -26.0], [141, -26.0]] } },
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[141, -26.0], [141, -38.05]] } },
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[141, -29.0], [149, -29.0], [150.5, -28.6], [153.55, -28.16]] } },
+      { type: 'Feature', geometry: { type: 'LineString', coordinates: [[141, -34.0], [144.8, -36.0], [148.2, -36.0], [149.98, -37.5]] } },
+    ],
+  };
+
+  const LIVE_SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vQU6OscyAP4oKwhF-KDBZ0dXdfI0VasCxbnYPS-0qQNQwNOov2V1R6Y7J8zjV_8Oz2iIpJEmHBhHT2a/pub?gid=1939077061&single=true&output=csv';
+  const ROSTER_CALENDAR_FEED_URL = 'https://script.google.com/macros/s/AKfycbxy3JNlczObpjQH-Lt__myOY6yIHlqCkuy6GKzqGzJ30eJBy8gW4OjSiDer9iQFd3ai/exec';
+  const IATA_TO_ICAO = {
+    'QF': 'QFA', 'VA': 'VOZ', 'JQ': 'JST', 'ZL': 'RXA',
+    'NZ': 'ANZ', 'SQ': 'SIA', 'EK': 'UAE', 'CX': 'CPA',
+  };
+
+  let ALL_FLIGHT_ENTRIES = [];
+  const ALL_PORTS_SET = new Set();
+  let activeTypes = new Set(Object.keys(AIRCRAFT_CONFIG));
+  let activeTab = 'live';
+  let selectedPort = null;
+  let map, graticuleLayer, basemapLayer, bordersLayer, radarLayer, routesLayer, timelapseLayer, portsLayer, liveLayer;
+  let radarTimer = null;
+  let radarEnabled = true;
+  let routeFromPort = null;
+  let routeToPort = null;
+  let filterFrom = '';
+  let filterTo = '';
+  let autoDateEnabled = true;
+
+  let FLIGHT_ENTRIES = [];
+  let tlPlaying = false;
+  let tlTimer = null;
+  let tlIndex = 0;
+  let tlFadeMode = true;
+  let tlAutoZoom = true;
+  let tlPolylines = [];
+  let tlVisitedPorts = new Set();
+  let activePortLabels = [];
+  let isProgrammaticMove = false;
+
+  let liveTimer = null;
+  let liveCurrentFlight = null;
+  let liveTrackPoints = [];
+  let distanceFromYouEnabled = false;
+  let userGeoCoords = null;
+  let geoWatchId = null;
+
+  function parseAUDateToISO(str) {
+    const [d, m, y] = str.split('/');
+    return `${y}-${m.padStart(2, '0')}-${d.padStart(2, '0')}`;
+  }
+
+  function haversineNM(c1, c2) {
+    const R = 3440.065;
+    const toRad = d => d * Math.PI / 180;
+    const dLat = toRad(c2[0] - c1[0]);
+    const dLon = toRad(c2[1] - c1[1]);
+    const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(c1[0])) * Math.cos(toRad(c2[0])) * Math.sin(dLon / 2) ** 2;
+    return R * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+
+  function getGreatCirclePoints(c1, c2, steps = 16) {
+    const dist = haversineNM(c1, c2);
+    if (dist < 150) return [c1, c2];
+    const toRad = d => d * Math.PI / 180;
+    const toDeg = r => r * 180 / Math.PI;
+    const lat1 = toRad(c1[0]), lon1 = toRad(c1[1]);
+    const lat2 = toRad(c2[0]), lon2 = toRad(c2[1]);
+    const d = 2 * Math.asin(Math.sqrt(Math.sin((lat2 - lat1) / 2) ** 2 + Math.cos(lat1) * Math.cos(lat2) * Math.sin((lon2 - lon1) / 2) ** 2));
+    if (d === 0) return [c1, c2];
+    const pts = [];
+    for (let i = 0; i <= steps; i++) {
+      const f = i / steps;
+      const A = Math.sin((1 - f) * d) / Math.sin(d);
+      const B = Math.sin(f * d) / Math.sin(d);
+      const x = A * Math.cos(lat1) * Math.cos(lon1) + B * Math.cos(lat2) * Math.cos(lon2);
+      const y = A * Math.cos(lat1) * Math.sin(lon1) + B * Math.cos(lat2) * Math.sin(lon2);
+      const z = A * Math.sin(lat1) + B * Math.sin(lat2);
+      pts.push([toDeg(Math.atan2(z, Math.sqrt(x * x + y * y))), toDeg(Math.atan2(y, x))]);
+    }
+    return pts;
+  }
+
+  function rebuildEntriesFromRows(rows) {
+    ALL_FLIGHT_ENTRIES = [];
+    ALL_PORTS_SET.clear();
+    for (const [dateStr, type, routeStr] of rows) {
+      const cleanType = (type || '').trim();
+      if (!AIRCRAFT_CONFIG[cleanType]) continue;
+      const iso = parseAUDateToISO((dateStr || '').trim());
+      if (!iso || iso.includes('undefined')) continue;
+      const codes = (routeStr || '').split('-').map(normPort);
+      const legs = [];
+      for (let i = 0; i < codes.length - 1; i++) {
+        const from = codes[i], to = codes[i + 1];
+        if (!from || !to || from === to) continue;
+        const c1 = AIRPORTS[from], c2 = AIRPORTS[to];
+        if (!c1 || !c2) continue;
+        legs.push({ from, to, c1, c2, nm: haversineNM(c1, c2) });
+        ALL_PORTS_SET.add(from);
+        ALL_PORTS_SET.add(to);
+      }
+      if (legs.length > 0) {
+        ALL_FLIGHT_ENTRIES.push({ dateStr: dateStr.trim(), iso, type: cleanType, routeStr: routeStr.trim(), legs });
+      }
+    }
+    ALL_FLIGHT_ENTRIES.sort((a, b) => a.iso.localeCompare(b.iso));
+    FLIGHT_ENTRIES = [...ALL_FLIGHT_ENTRIES];
+  }
+
+  function drawGraticule() {
+    if (!graticuleLayer) return;
+    graticuleLayer.clearLayers();
+    const style = { color: '#1e293b', weight: 0.7, opacity: 0.55, interactive: false };
+    for (let lat = -60; lat <= 60; lat += 10) L.polyline([[lat, -180], [lat, 180]], { ...style, pane: 'graticulePane' }).addTo(graticuleLayer);
+    for (let lon = -180; lon <= 180; lon += 10) L.polyline([[-75, lon], [75, lon]], { ...style, pane: 'graticulePane' }).addTo(graticuleLayer);
+  }
+
+  function stripAntimeridianArtifacts(geojson) {
+    if (!geojson || !geojson.features) return geojson;
+    const cleanRing = ring => ring.filter(pt => pt && pt.length >= 2);
+    const hasJump = ring => {
+      for (let i = 1; i < ring.length; i++) if (Math.abs(ring[i][0] - ring[i - 1][0]) > 180) return true;
+      return false;
+    };
+    const features = [];
+    for (const f of geojson.features) {
+      const g = f.geometry;
+      if (!g) continue;
+      if (g.type === 'Polygon') {
+        const rings = g.coordinates.map(cleanRing).filter(r => r.length > 2 && !hasJump(r));
+        if (rings.length) features.push({ ...f, geometry: { type: 'Polygon', coordinates: rings } });
+      } else if (g.type === 'MultiPolygon') {
+        const polys = g.coordinates.map(p => p.map(cleanRing).filter(r => r.length > 2 && !hasJump(r))).filter(p => p.length > 0);
+        if (polys.length) features.push({ ...f, geometry: { type: 'MultiPolygon', coordinates: polys } });
+      } else features.push(f);
+    }
+    return { type: 'FeatureCollection', features };
+  }
+
+  function loadVectorBasemap() {
+    fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json')
+      .then(r => r.json())
+      .then(world => {
+        if (!window.topojson || !basemapLayer) return;
+        const geo = stripAntimeridianArtifacts(topojson.feature(world, world.objects.countries));
+        basemapLayer.clearLayers();
+        L.geoJSON(geo, {
+          pane: 'basemapPane',
+          style: { color: '#334155', weight: 0.8, fillColor: '#1e293b', fillOpacity: 1 },
+          interactive: false,
+        }).addTo(basemapLayer);
+      })
+      .catch(() => {});
+  }
+
+  function parseRosterFlightLine(line) {
+    const clean = (line || '').trim().toUpperCase();
+    if (!clean) return null;
+    const regMatch = clean.match(/^([A-Z]{1,2})-?([A-Z0-9]{2,5})$/);
+    if (regMatch && !/^[A-Z]{2,3}\d+$/.test(clean.replace(/\s+/g, ''))) {
+      const reg = `${regMatch[1]}-${regMatch[2]}`;
+      return { raw: reg, callsign: reg, reg, isReg: true, from: null, to: null };
+    }
+    const m = clean.match(/^([A-Z]{2,3})\s*(\d{1,4}[A-Z]?)(?:\s+([A-Z]{3})-([A-Z]{3}))?/);
+    if (!m) return null;
+    const prefix = IATA_TO_ICAO[m[1]] || m[1];
+    return { raw: clean, callsign: prefix + m[2], isReg: false, from: m[3] ? normPort(m[3]) : null, to: m[4] ? normPort(m[4]) : null };
+  }
+
+  async function fetchLiveADSBData(callsign) {
+    const cs = encodeURIComponent(callsign);
+    if (ROSTER_CALENDAR_FEED_URL) {
+      const sep = ROSTER_CALENDAR_FEED_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${ROSTER_CALENDAR_FEED_URL}${sep}callsign=${cs}`, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
+      return JSON.parse(await res.text());
+    }
+    return null;
+  }
+
+  function renderLiveAircraft(ac, flightInfo) {
+    if (!liveLayer) return;
+    liveLayer.clearLayers();
+    if (flightInfo?.from && flightInfo?.to && AIRPORTS[flightInfo.from] && AIRPORTS[flightInfo.to]) {
+      const c1 = AIRPORTS[flightInfo.from], c2 = AIRPORTS[flightInfo.to];
+      L.polyline(getGreatCirclePoints(c1, c2), { pane: 'routesPane', color: '#38bdf8', weight: 2, dashArray: '6 6', opacity: 0.7 }).addTo(liveLayer);
+      L.circleMarker(c1, { pane: 'portsPane', radius: 4, color: '#0f172a', weight: 1, fillColor: '#f8fafc', fillOpacity: 1 })
+        .bindTooltip(getPortLabel(flightInfo.from), { permanent: true, direction: 'top', offset: [0, -6], className: 'airport-label-tooltip' }).addTo(liveLayer);
+      L.circleMarker(c2, { pane: 'portsPane', radius: 4, color: '#0f172a', weight: 1, fillColor: '#f8fafc', fillOpacity: 1 })
+        .bindTooltip(getPortLabel(flightInfo.to), { permanent: true, direction: 'top', offset: [0, -6], className: 'airport-label-tooltip' }).addTo(liveLayer);
+    }
+    if (!ac || ac.lat == null || ac.lon == null) return;
+    const lastPt = liveTrackPoints[liveTrackPoints.length - 1];
+    if (!lastPt || lastPt[0] !== ac.lat || lastPt[1] !== ac.lon) liveTrackPoints.push([ac.lat, ac.lon]);
+    if (liveTrackPoints.length > 1) {
+      L.polyline(liveTrackPoints, { pane: 'routesPane', color: '#22d3ee', weight: 2.5, opacity: 0.9 }).addTo(liveLayer);
+    }
+    const track = ac.track || 0;
+    const icon = L.divIcon({
+      className: 'live-ac-icon',
+      html: `<div style="transform: rotate(${track - 90}deg); font-size: 22px; line-height: 22px; color: #38bdf8; text-shadow: 0 0 8px rgba(56,189,248,0.8);">✈</div>`,
+      iconSize: [22, 22],
+      iconAnchor: [11, 11],
+    });
+    L.marker([ac.lat, ac.lon], { pane: 'portsPane', icon }).bindTooltip(`${ac.flight || flightInfo?.callsign || 'Aircraft'}`, { direction: 'top' }).addTo(liveLayer);
+    updateDistanceFromYouUI(ac);
+    map.setView([ac.lat, ac.lon], Math.max(map.getZoom(), 6), { animate: true });
+  }
+
+  function updateDistanceFromYouUI(ac) {
+    const el = document.getElementById('live-distance-from-you');
+    if (!el) return;
+    if (!distanceFromYouEnabled) { el.classList.add('hidden'); return; }
+    el.classList.remove('hidden');
+    if (!userGeoCoords) { el.textContent = 'Locating device…'; return; }
+    if (!ac || ac.lat == null || ac.lon == null) { el.textContent = 'Waiting for aircraft position'; return; }
+    const nm = haversineNM(userGeoCoords, [ac.lat, ac.lon]);
+    el.textContent = `${Math.round(nm).toLocaleString()} NM (${Math.round(nm * 1.852).toLocaleString()} km)`;
+  }
+
+  function setDistanceFromYouEnabled(enabled) {
+    distanceFromYouEnabled = Boolean(enabled);
+    const toggle = document.getElementById('toggle-distance-from-you');
+    if (toggle) toggle.checked = distanceFromYouEnabled;
+    if (!distanceFromYouEnabled) {
+      if (geoWatchId != null && navigator.geolocation) { navigator.geolocation.clearWatch(geoWatchId); geoWatchId = null; }
+      updateDistanceFromYouUI(null);
+      return;
+    }
+    const el = document.getElementById('live-distance-from-you');
+    if (!navigator.geolocation) {
+      if (el) { el.classList.remove('hidden'); el.textContent = 'Geolocation unavailable'; }
+      return;
+    }
+    updateDistanceFromYouUI(null);
+    if (geoWatchId == null) {
+      geoWatchId = navigator.geolocation.watchPosition(
+        pos => { userGeoCoords = [pos.coords.latitude, pos.coords.longitude]; pollLiveADSB(); },
+        err => {
+          if (el) { el.classList.remove('hidden'); el.textContent = err.code === 1 ? 'Location permission denied' : 'Location unavailable'; }
+        },
+        { enableHighAccuracy: false, maximumAge: 30000, timeout: 10000 }
+      );
+    }
+  }
+
+  function stopWeatherRadar() {
+    clearInterval(radarTimer);
+    radarTimer = null;
+    if (radarLayer) radarLayer.clearLayers();
+  }
+
+  async function loadWeatherRadar() {
+    if (!radarEnabled || !radarLayer) return;
+    try {
+      const res = await fetch('https://api.rainviewer.com/public/weather-maps.json', { cache: 'no-store' });
+      if (!res.ok) return;
+      const data = await res.json();
+      const latest = (data?.radar?.past || []).slice(-1)[0];
+      if (!latest?.path) return;
+      const tileLayer = L.tileLayer(`${data?.host || 'https://tilecache.rainviewer.com'}${latest.path}/256/{z}/{x}/{y}/2/1_1.png`, {
+        pane: 'radarPane', opacity: 0.55, zIndex: 300, attribution: 'RainViewer',
+      });
+      radarLayer.clearLayers();
+      tileLayer.addTo(radarLayer);
+    } catch {}
+  }
+
+  function startWeatherRadar() {
+    stopWeatherRadar();
+    if (!radarEnabled) return;
+    loadWeatherRadar();
+    radarTimer = setInterval(loadWeatherRadar, 5 * 60 * 1000);
+  }
+
+  async function pollSingleCallsign(cs) {
+    if (!ROSTER_CALENDAR_FEED_URL) return null;
+    try {
+      const sep = ROSTER_CALENDAR_FEED_URL.includes('?') ? '&' : '?';
+      const res = await fetch(`${ROSTER_CALENDAR_FEED_URL}${sep}callsign=${encodeURIComponent(cs)}`, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      if (!res.ok) return null;
+      const text = await res.text();
+      if (!text.trim().startsWith('{')) return null;
+      return JSON.parse(text)?.ac?.[0] || null;
+    } catch { return null; }
+  }
+
+  async function loadRosterCalendarFeed() {
+    if (!ROSTER_CALENDAR_FEED_URL) return;
+    const daysEl = document.getElementById('live-roster-days');
+    try {
+      const res = await fetch(ROSTER_CALENDAR_FEED_URL, { method: 'GET', redirect: 'follow', cache: 'no-store' });
+      const text = await res.text();
+      if (!text.trim().startsWith('{')) throw new Error('Response was not JSON');
+      const data = JSON.parse(text);
+      const dayGroups = Array.isArray(data.days) && data.days.length ? data.days : [{ label: 'Today', flights: data.flights || [] }];
+      const allParsedToday = (dayGroups[1]?.flights || dayGroups[0]?.flights || []).map(parseRosterFlightLine).filter(Boolean);
+
+      if (daysEl) {
+        daysEl.innerHTML = dayGroups.map(group => {
+          const cleanLabel = (group.label || '').replace(/\s*\(Day\s*[+-]?\d+\)/i, '').trim();
+          const parsed = (group.flights || []).map(parseRosterFlightLine).filter(Boolean);
+          const items = parsed.length
+            ? parsed.map(f => `<button type="button" data-raw="${f.raw}" class="roster-chip w-full text-left px-2 py-1 rounded bg-slate-800 hover:bg-sky-500/30 border border-slate-700 text-sky-300 font-mono text-[11px] transition">${f.raw}</button>`).join('')
+            : '<div class="text-slate-500 italic text-[10px]">No flights rostered</div>';
+          return `<div><div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400 mb-1">${cleanLabel}</div><div class="flex flex-col gap-1">${items}</div></div>`;
+        }).join('');
+
+        daysEl.querySelectorAll('.roster-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const parsed = parseRosterFlightLine(btn.dataset.raw);
+            if (parsed) startLiveTracking(parsed);
+          });
+        });
+      }
+
+      if (allParsedToday.length > 0 && !liveCurrentFlight) {
+        let activeFlight = null;
+        for (const f of allParsedToday) {
+          if (await pollSingleCallsign(f.callsign)) { activeFlight = f; break; }
+        }
+        startLiveTracking(activeFlight || allParsedToday[0]);
+      }
+    } catch {
+      if (daysEl) daysEl.innerHTML = '<span class="text-slate-500">Could not load roster feed.</span>';
+    }
+  }
+
+  async function pollLiveADSB() {
+    if (!liveCurrentFlight) return;
+    const statusDot = document.getElementById('live-status-dot');
+    const statusText = document.getElementById('live-status-text');
+    const elCs = document.getElementById('live-callsign');
+    const elAlt = document.getElementById('live-alt');
+    const elSpd = document.getElementById('live-spd');
+    const elHdg = document.getElementById('live-hdg');
+    if (elCs) elCs.textContent = liveCurrentFlight.callsign;
+    if (statusText) statusText.textContent = `Polling ${liveCurrentFlight.callsign}…`;
+    try {
+      const data = await fetchLiveADSBData(liveCurrentFlight.callsign);
+      const ac = data?.ac?.[0] || null;
+      if (ac) {
+        if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-emerald-400 animate-pulse';
+        if (statusText) statusText.textContent = `Airborne • ${liveCurrentFlight.raw}`;
+        if (elAlt) elAlt.textContent = ac.alt_baro != null ? (ac.alt_baro === 'ground' ? 'GND' : `${Number(ac.alt_baro).toLocaleString()} ft`) : '—';
+        if (elSpd) elSpd.textContent = ac.gs != null ? `${Math.round(ac.gs)} kt` : '—';
+        if (elHdg) elHdg.textContent = ac.track != null ? `${Math.round(ac.track)}°` : '—';
+        renderLiveAircraft(ac, liveCurrentFlight);
+      } else {
+        if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-amber-400';
+        if (statusText) statusText.textContent = data?.error ? data.error : `Not currently airborne (${liveCurrentFlight.callsign})`;
+        if (elAlt) elAlt.textContent = '—';
+        if (elSpd) elSpd.textContent = '—';
+        if (elHdg) elHdg.textContent = '—';
+        renderLiveAircraft(null, liveCurrentFlight);
+      }
+    } catch (err) {
+      if (statusDot) statusDot.className = 'h-2.5 w-2.5 rounded-full bg-rose-500';
+      if (statusText) statusText.textContent = `Fetch error: ${err.message}`;
+    }
+  }
+
+  function startLiveTracking(flightInfo) {
+    if (!flightInfo) return;
+    stopLiveTracking();
+    liveCurrentFlight = flightInfo;
+    liveTrackPoints = [];
+    document.getElementById('live-flight-input').value = flightInfo.raw;
+    document.getElementById('btn-live-stop').classList.remove('hidden');
+    pollLiveADSB();
+    liveTimer = setInterval(pollLiveADSB, 15000);
+  }
+
+  function stopLiveTracking() {
+    clearInterval(liveTimer);
+    liveTimer = null;
+    liveCurrentFlight = null;
+    liveTrackPoints = [];
+    const btnStop = document.getElementById('btn-live-stop');
+    if (btnStop) btnStop.classList.add('hidden');
+    const dot = document.getElementById('live-status-dot');
+    if (dot) dot.className = 'h-2.5 w-2.5 rounded-full bg-slate-500';
+  }
+
+  function updateVisibleLabels() {
+    if (!map || activePortLabels.length === 0) return;
+    const placed = [];
+    for (const item of activePortLabels) {
+      const el = item.marker.getTooltip()?.getElement();
+      if (!el) continue;
+      if (el.classList.contains('hovered')) { el.style.display = ''; continue; }
+      const pt = map.latLngToContainerPoint(item.coords);
+      const w = Math.max(46, item.text.length * 6.2);
+      const box = { x1: pt.x + 4, y1: pt.y - 8, x2: pt.x + 4 + w, y2: pt.y + 8 };
+      let overlaps = false;
+      if (!item.isSelected) {
+        for (const p of placed) {
+          if (!(box.x2 < p.x1 || box.x1 > p.x2 || box.y2 < p.y1 || box.y1 > p.y2)) { overlaps = true; break; }
+        }
+      }
+      el.style.display = overlaps ? 'none' : '';
+      if (!overlaps) placed.push(box);
+    }
+  }
+
+  function addPortMarker(code, coords, isSelected) {
+    L.circleMarker(coords, { pane: 'portsPane', radius: isSelected ? 5 : 3.2, color: '#0f172a', weight: 1, fillColor: isSelected ? '#38bdf8' : '#f8fafc', fillOpacity: 0.95, interactive: false }).addTo(portsLayer);
+    const shortName = getShortPortName(code);
+    const hit = L.circleMarker(coords, { pane: 'portsPane', radius: 15, color: 'transparent', weight: 0, fillColor: '#000', fillOpacity: 0, interactive: true })
+      .bindTooltip(shortName, { permanent: true, direction: 'right', offset: [6, 0], className: 'airport-label-tooltip' })
+      .on('click', () => {
+        if (activeTab === 'map') {
+          selectedPort = (selectedPort === code) ? null : code;
+          renderStaticMap();
+        }
+      })
+      .addTo(portsLayer);
+    activePortLabels.push({ marker: hit, coords, code, text: shortName, isSelected, priority: getPortPriority(code, selectedPort) });
+  }
+
+  function addTimelapsePortDot(code, coords) {
+    if (tlVisitedPorts.has(code) || !coords) return;
+    tlVisitedPorts.add(code);
+    addPortMarker(code, coords, false);
+  }
+
+  function computeAutoDateRange() {
+    if (!autoDateEnabled) return;
+    const matching = ALL_FLIGHT_ENTRIES.filter(e => activeTypes.has(e.type));
+    if (!matching.length) return;
+    filterFrom = matching[0].iso;
+    filterTo = matching[matching.length - 1].iso;
+    const elFrom = document.getElementById('date-from');
+    const elTo = document.getElementById('date-to');
+    if (elFrom) elFrom.value = filterFrom;
+    if (elTo) elTo.value = filterTo;
+  }
+
+  function getFilteredEntries() {
+    return ALL_FLIGHT_ENTRIES.filter(e => activeTypes.has(e.type) && (!filterFrom || e.iso >= filterFrom) && (!filterTo || e.iso <= filterTo));
+  }
+
+  function resolvePortInput(raw) {
+    const val = (raw || '').trim().toUpperCase();
+    if (!val) return null;
+    return [...ALL_PORTS_SET].find(c => c === normPort(val) || getPortLabel(c).toUpperCase() === val || getShortPortName(c).toUpperCase() === val) || null;
+  }
+
+  function renderStaticMap() {
+    if (!routesLayer || !portsLayer) return;
+    routesLayer.clearLayers();
+    portsLayer.clearLayers();
+    activePortLabels = [];
+    const entries = getFilteredEntries();
+    const usedPorts = new Set();
+    const pairCounts = new Map();
+    let totalSectors = 0, totalNM = 0;
+
+    for (const entry of entries) {
+      const color = AIRCRAFT_CONFIG[entry.type].color;
+      for (const leg of entry.legs) {
+        if (selectedPort && leg.from !== selectedPort && leg.to !== selectedPort) continue;
+        if (routeFromPort && routeToPort && (leg.from !== routeFromPort || leg.to !== routeToPort)) continue;
+        if (routeFromPort && !routeToPort && leg.from !== routeFromPort) continue;
+        if (routeToPort && !routeFromPort && leg.to !== routeToPort) continue;
+        L.polyline(getGreatCirclePoints(leg.c1, leg.c2), { pane: 'routesPane', color, weight: (selectedPort || routeFromPort || routeToPort) ? 2.4 : 1.5, opacity: 0.75 })
+          .bindPopup(`<b>${getPortLabel(leg.from)} → ${getPortLabel(leg.to)}</b><br/>${entry.type} • ${entry.dateStr} • ${Math.round(leg.nm)} NM`)
+          .addTo(routesLayer);
+        usedPorts.add(leg.from); usedPorts.add(leg.to);
+        totalSectors++; totalNM += leg.nm;
+        const key = [leg.from, leg.to].sort().join('–');
+        pairCounts.set(key, (pairCounts.get(key) || 0) + 1);
+      }
+    }
+    usedPorts.forEach(code => { if (AIRPORTS[code]) addPortMarker(code, AIRPORTS[code], code === selectedPort || code === routeFromPort || code === routeToPort); });
+    activePortLabels.sort((a, b) => b.priority - a.priority);
+    requestAnimationFrame(updateVisibleLabels);
+
+    const elSec = document.getElementById('visible-sector-count');
+    const elRte = document.getElementById('visible-route-count');
+    const elNM = document.getElementById('visible-nm-count');
+    const elTop = document.getElementById('top-routes-list');
+    if (elSec) elSec.textContent = totalSectors.toLocaleString();
+    if (elRte) elRte.textContent = pairCounts.size.toLocaleString();
+    if (elNM) elNM.textContent = Math.round(totalNM).toLocaleString();
+    if (elTop) {
+      const top = [...pairCounts.entries()].sort((a, b) => b[1] - a[1]).slice(0, 5);
+      elTop.innerHTML = top.length ? top.map(([k, v]) => {
+        const [a, b] = k.split('–');
+        return `<li class="flex justify-between"><span>${getShortPortName(a)} – ${getShortPortName(b)}</span><span class="text-slate-400 font-mono">${v}</span></li>`;
+      }).join('') : '<li class="text-slate-500">No routes</li>';
+    }
+  }
+
+  function redrawTimelapseUpTo(targetIdx) {
+    if (!timelapseLayer || !portsLayer) return;
+    timelapseLayer.clearLayers(); portsLayer.clearLayers(); activePortLabels = []; tlPolylines = []; tlVisitedPorts = new Set();
+    let sectorSum = 0;
+    for (let i = 0; i <= targetIdx && i < FLIGHT_ENTRIES.length; i++) {
+      const entry = FLIGHT_ENTRIES[i];
+      if (!activeTypes.has(entry.type)) continue;
+      const color = AIRCRAFT_CONFIG[entry.type].color;
+      for (const leg of entry.legs) {
+        addTimelapsePortDot(leg.from, leg.c1); addTimelapsePortDot(leg.to, leg.c2);
+        const line = L.polyline(getGreatCirclePoints(leg.c1, leg.c2), { pane: 'routesPane', color, weight: i === targetIdx ? 2.8 : 1.5, opacity: 0.85 }).addTo(timelapseLayer);
+        tlPolylines.push({ line, entryIdx: i });
+        sectorSum++;
+      }
+    }
+    activePortLabels.sort((a, b) => b.priority - a.priority);
+    requestAnimationFrame(updateVisibleLabels);
+    const entry = FLIGHT_ENTRIES[targetIdx];
+    document.getElementById('tl-date').textContent = entry ? entry.dateStr : '—';
+    document.getElementById('tl-type').textContent = entry ? entry.type : '—';
+    document.getElementById('tl-route').textContent = entry ? entry.routeStr : '—';
+    document.getElementById('tl-progress').textContent = `${FLIGHT_ENTRIES.length ? targetIdx + 1 : 0} / ${FLIGHT_ENTRIES.length}`;
+    document.getElementById('visible-sector-count').textContent = sectorSum.toLocaleString();
+  }
+
+  function pauseTimelapse() { tlPlaying = false; clearInterval(tlTimer); document.getElementById('tl-play').textContent = 'Play'; }
+  function playTimelapse() {
+    if (!FLIGHT_ENTRIES.length) return;
+    if (tlIndex >= FLIGHT_ENTRIES.length - 1) tlIndex = 0;
+    tlPlaying = true;
+    document.getElementById('tl-play').textContent = 'Pause';
+    clearInterval(tlTimer);
+    tlTimer = setInterval(() => {
+      if (!tlPlaying) return;
+      if (tlIndex >= FLIGHT_ENTRIES.length - 1) { pauseTimelapse(); return; }
+      tlIndex++;
+      document.getElementById('tl-scrubber').value = tlIndex;
+      redrawTimelapseUpTo(tlIndex);
+    }, Number(document.getElementById('tl-speed').value) || 120);
+  }
+
+  function syncTimelapseList() {
+    FLIGHT_ENTRIES = getFilteredEntries();
+    const scrubber = document.getElementById('tl-scrubber');
+    if (scrubber) {
+      scrubber.max = Math.max(0, FLIGHT_ENTRIES.length - 1);
+      tlIndex = Math.min(tlIndex, Math.max(0, FLIGHT_ENTRIES.length - 1));
+      scrubber.value = tlIndex;
+    }
+    if (activeTab === 'tl') redrawTimelapseUpTo(tlIndex);
+  }
+
+  function switchTab(tab) {
+    activeTab = tab;
+    const btnMap = document.getElementById('tab-map');
+    const btnTl = document.getElementById('tab-tl');
+    const btnLive = document.getElementById('tab-live');
+    const tlBar = document.getElementById('timelapse-bar');
+    const liveBar = document.getElementById('live-tracker-bar');
+    const infoCard = document.getElementById('info-card');
+    const rosterPanel = document.getElementById('live-roster-panel');
+    const mobileRosterBtn = document.getElementById('btn-mobile-roster');
+    const controlsRow = document.getElementById('logbook-controls-row');
+    const mobileFiltersBtn = document.getElementById('btn-mobile-filters');
+    const mobileStatsBtn = document.getElementById('btn-mobile-stats');
+
+    const offCls = 'px-3 py-1.5 text-xs font-medium rounded-md text-slate-300 hover:text-white transition';
+    const onCls = 'px-3 py-1.5 text-xs font-medium rounded-md bg-sky-500 text-white transition';
+    if (btnMap) btnMap.className = tab === 'map' ? onCls : offCls;
+    if (btnTl) btnTl.className = tab === 'tl' ? onCls : offCls;
+    if (btnLive) btnLive.className = tab === 'live' ? onCls : offCls;
+
+    if (tab === 'map') {
+      pauseTimelapse(); stopLiveTracking(); stopWeatherRadar();
+      timelapseLayer?.clearLayers(); liveLayer?.clearLayers();
+      tlBar?.classList.add('hidden'); liveBar?.classList.add('hidden');
+      controlsRow?.classList.remove('hidden');
+      mobileFiltersBtn?.classList.remove('hidden');
+      mobileStatsBtn?.classList.remove('hidden');
+      mobileRosterBtn?.classList.add('hidden');
+      rosterPanel?.classList.add('hidden'); rosterPanel?.classList.remove('flex', 'md:flex');
+      if (infoCard) { infoCard.style.display = ''; infoCard.classList.remove('hidden'); infoCard.classList.add('md:flex'); }
+      renderStaticMap();
+    } else if (tab === 'tl') {
+      stopLiveTracking(); stopWeatherRadar();
+      routesLayer?.clearLayers(); liveLayer?.clearLayers();
+      liveBar?.classList.add('hidden'); tlBar?.classList.remove('hidden');
+      controlsRow?.classList.remove('hidden');
+      mobileFiltersBtn?.classList.remove('hidden');
+      mobileStatsBtn?.classList.remove('hidden');
+      mobileRosterBtn?.classList.add('hidden');
+      rosterPanel?.classList.add('hidden'); rosterPanel?.classList.remove('flex', 'md:flex');
+      if (infoCard) { infoCard.style.display = ''; infoCard.classList.remove('hidden'); infoCard.classList.add('md:flex'); }
+      syncTimelapseList();
+    } else {
+      pauseTimelapse();
+      routesLayer?.clearLayers(); timelapseLayer?.clearLayers(); portsLayer?.clearLayers();
+      activePortLabels = [];
+      tlBar?.classList.add('hidden'); liveBar?.classList.remove('hidden');
+      controlsRow?.classList.add('hidden');
+      mobileFiltersBtn?.classList.add('hidden');
+      mobileStatsBtn?.classList.add('hidden');
+      mobileRosterBtn?.classList.remove('hidden');
+      if (infoCard) { infoCard.style.display = 'none'; infoCard.classList.remove('md:flex'); infoCard.classList.add('hidden'); }
+      rosterPanel?.classList.add('hidden', 'md:flex'); rosterPanel?.classList.remove('flex');
+      startWeatherRadar();
+      loadRosterCalendarFeed();
+    }
+    setTimeout(() => map?.invalidateSize(), 100);
+  }
+
+  function buildLegend() {
+    const container = document.getElementById('legend-chips');
+    if (!container) return;
+    container.innerHTML = '';
+    for (const [type, cfg] of Object.entries(AIRCRAFT_CONFIG)) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const isOn = activeTypes.has(type);
+      btn.className = `px-2.5 py-1 rounded-full text-[11px] font-semibold flex items-center gap-1.5 border transition shrink-0 ${isOn ? 'bg-slate-800 text-white border-slate-600' : 'bg-slate-900 text-slate-500 border-slate-800 opacity-60'}`;
+      btn.innerHTML = `<span class="h-2.5 w-2.5 rounded-full" style="background:${cfg.color}"></span>${cfg.label}`;
+      btn.addEventListener('click', () => {
+        if (activeTypes.has(type)) activeTypes.delete(type); else activeTypes.add(type);
+        computeAutoDateRange(); buildLegend();
+        if (activeTab === 'map') renderStaticMap(); else syncTimelapseList();
+      });
+      container.appendChild(btn);
+    }
+  }
+
+  function initApp() {
+    const statusEl = document.getElementById('live-sync-status');
+    try {
+      map = L.map('map', { zoomControl: true, worldCopyJump: false }).setView([-27.5, 134.5], 4);
+      map.createPane('graticulePane').style.zIndex = 200;
+      map.createPane('basemapPane').style.zIndex = 250;
+      map.createPane('detailsPane').style.zIndex = 270;
+      map.createPane('radarPane').style.zIndex = 300;
+      map.createPane('routesPane').style.zIndex = 450;
+      map.createPane('portsPane').style.zIndex = 460;
+
+      graticuleLayer = L.layerGroup().addTo(map);
+      basemapLayer = L.layerGroup().addTo(map);
+      bordersLayer = L.layerGroup().addTo(map);
+      radarLayer = L.layerGroup().addTo(map);
+      routesLayer = L.layerGroup().addTo(map);
+      timelapseLayer = L.layerGroup().addTo(map);
+      portsLayer = L.layerGroup().addTo(map);
+      liveLayer = L.layerGroup().addTo(map);
+
+      drawGraticule();
+      loadVectorBasemap();
+      L.geoJSON(AUS_BORDERS_GEOJSON, { pane: 'detailsPane', style: { color: '#475569', weight: 1.1, dashArray: '4 4', opacity: 0.85 }, interactive: false }).addTo(bordersLayer);
+
+      map.on('zoomend moveend', updateVisibleLabels);
+      document.getElementById('tab-map').addEventListener('click', () => switchTab('map'));
+      document.getElementById('tab-tl').addEventListener('click', () => switchTab('tl'));
+      document.getElementById('tab-live').addEventListener('click', () => switchTab('live'));
+      document.getElementById('btn-live-track').addEventListener('click', () => {
+        const parsed = parseRosterFlightLine(document.getElementById('live-flight-input').value);
+        if (parsed) startLiveTracking(parsed);
+      });
+      document.getElementById('btn-live-stop').addEventListener('click', stopLiveTracking);
+      document.getElementById('btn-refresh-roster').addEventListener('click', loadRosterCalendarFeed);
+      document.getElementById('toggle-distance-from-you').addEventListener('change', e => setDistanceFromYouEnabled(e.target.checked));
+      document.getElementById('btn-mobile-roster').addEventListener('click', () => {
+        const panel = document.getElementById('live-roster-panel');
+        panel.classList.toggle('hidden'); panel.classList.toggle('flex');
+      });
+      document.getElementById('btn-close-roster').addEventListener('click', () => {
+        const panel = document.getElementById('live-roster-panel');
+        panel.classList.add('hidden'); panel.classList.remove('flex');
+      });
+
+      const onRadarToggle = e => {
+        radarEnabled = e.target.checked;
+        const d = document.getElementById('toggle-radar');
+        const m = document.getElementById('toggle-radar-mobile');
+        if (d) d.checked = radarEnabled;
+        if (m) m.checked = radarEnabled;
+        if (radarEnabled && activeTab === 'live') startWeatherRadar(); else stopWeatherRadar();
+      };
+      document.getElementById('toggle-radar').addEventListener('change', onRadarToggle);
+      document.getElementById('toggle-radar-mobile').addEventListener('change', onRadarToggle);
+
+      document.getElementById('tl-play').addEventListener('click', () => tlPlaying ? pauseTimelapse() : playTimelapse());
+      document.getElementById('tl-reset').addEventListener('click', () => { pauseTimelapse(); tlIndex = 0; document.getElementById('tl-scrubber').value = 0; redrawTimelapseUpTo(0); });
+      document.getElementById('tl-speed').addEventListener('change', () => { if (tlPlaying) playTimelapse(); });
+      document.getElementById('tl-scrubber').addEventListener('input', e => { tlIndex = Number(e.target.value); redrawTimelapseUpTo(tlIndex); });
+
+      window.addEventListener('resize', () => map?.invalidateSize());
+      buildLegend();
+      switchTab('live');
+    } catch (err) {
+      console.error('Initialization error:', err);
+      if (statusEl) {
+        statusEl.textContent = `Init error: ${err.message}`;
+        statusEl.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40';
+      }
+    }
+
+    fetch(LIVE_SHEET_CSV_URL, { cache: 'no-store' })
+      .then(r => { if (!r.ok) throw new Error(`HTTP ${r.status}`); return r.text(); })
+      .then(csvText => {
+        const lines = csvText.split(/\r?\n/).filter(l => l.trim());
+        const parsedRows = [];
+        for (const line of lines) {
+          const cols = line.split(',').map(c => c.replace(/^"|"$/g, '').trim());
+          const dateCol = cols.find(c => /^\d{1,2}\/\d{1,2}\/\d{4}$/.test(c));
+          const typeCol = cols.find(c => AIRCRAFT_CONFIG[c]);
+          const routeCol = cols.find(c => /^[A-Za-z0-9]{2,4}(-[A-Za-z0-9]{2,4})+$/.test(c));
+          if (dateCol && typeCol && routeCol) parsedRows.push([dateCol, typeCol, routeCol]);
+        }
+        rebuildEntriesFromRows(parsedRows);
+        computeAutoDateRange();
+        if (statusEl) {
+          statusEl.textContent = parsedRows.length ? `Live: ${parsedRows.length.toLocaleString()} flights` : 'Sheet loaded (0 matched)';
+          statusEl.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-emerald-500/20 text-emerald-300 border border-emerald-500/40';
+        }
+      })
+      .catch(err => {
+        if (statusEl) {
+          statusEl.textContent = `Sheet error: ${err.message}`;
+          statusEl.className = 'hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[10px] font-medium bg-rose-500/20 text-rose-300 border border-rose-500/40';
+        }
+      });
+  }
+
+  document.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
