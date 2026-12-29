@@ -1050,13 +1050,13 @@
     }
 
     // Matches e.g. "QF 1549 SYD-LST" or "QF1549 SYD-LST" or "QFA1549"
-    const m = clean.match(/^([A-Z]{2,3})\s*0*(\d{1,4}[A-Z]?)(?:\s+([A-Z]{3})-([A-Z]{3}))?/);
+    const m = clean.match(/^([A-Z]{2,3})\s*0*(\d{1,4}[A-Z]?)(?:\s+([A-Z]{3})\s*-\s*([A-Z]{3}))?/);
     if (!m) return null;
     const prefix = IATA_TO_ICAO[m[1]] || m[1];
     const callsign = prefix + m[2];
     const from = m[3] ? normPort(m[3]) : null;
     const to = m[4] ? normPort(m[4]) : null;
-    return { raw: callsign, callsign, isReg: false, from, to, depTime, arrTime };
+    return { raw: from && to ? `${callsign} ${m[3]}-${m[4]}` : callsign, callsign, isReg: false, from, to, depTime, arrTime };
   }
 
   // Timeout-guarded JSON fetch using AbortController so stalled endpoints never hang polling
